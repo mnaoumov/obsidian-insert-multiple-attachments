@@ -31,14 +31,14 @@ This plugin adds a command that opens a **multi-select** picker instead: choose 
 
 A copy of the vault ships with every release. You can access it via any of the following:
 
-1. Running the **`Insert Multiple Attachments`: Open demo vault** command, on desktop. The command is not available on mobile, so use the next option there.
+1. Running the `Insert Multiple Attachments: Open demo vault` command, on desktop. The command is not available on mobile, so use the next option there.
 2. Downloading `insert-multiple-attachments-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-insert-multiple-attachments/releases). It unzips into a single `insert-multiple-attachments-demo-vault-<version>` folder.
 3. Browsing its source in [`demo-vault/`](./demo-vault/README.md) in this repository.
 
 ## What it does
 
 - **Insert many attachments at once**, from the Command Palette, the ribbon paperclip, or the editor right-click menu — the last two switchable off if you do not want them. On mobile, Obsidian's own toolbar paperclip stays single-file: run the command, or add it as a mobile toolbar button. [01 Insert multiple attachments](<./demo-vault/01 Insert multiple attachments.md>)
-- **Insert many images at once** with **`Insert Multiple Attachments`: Insert multiple images**, whose picker accepts images only. [01 Insert multiple attachments](<./demo-vault/01 Insert multiple attachments.md>)
+- **Insert many images at once** with `Insert Multiple Attachments: Insert multiple images`, whose picker accepts images only. [01 Insert multiple attachments](<./demo-vault/01 Insert multiple attachments.md>)
 - **Control the text around the links** — a prefix, a delimiter between them, and a suffix — so six embeds can come out as a list, a gallery row, or whatever your note needs. [02 Link formatting](<./demo-vault/02 Link formatting.md>)
 - **Every setting**, by the key it is stored under. [03 Settings](<./demo-vault/03 Settings.md>)
 
@@ -96,7 +96,7 @@ Contributions are welcome — see [CONTRIBUTING](./CONTRIBUTING.md) to get set u
 
 Open issues through the [issue forms](https://github.com/mnaoumov/obsidian-insert-multiple-attachments/issues/new/choose), not as blank issues.
 
-To report a bug from inside Obsidian, run the **`Insert Multiple Attachments`: Report a bug** command. It opens the bug form with the plugin version, the Obsidian version and your operating system already filled in.
+To report a bug from inside Obsidian, run the `Insert Multiple Attachments: Report a bug` command. It opens the bug form with the plugin version, the Obsidian version and your operating system already filled in.
 
 Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing for you) skips the form, and `gh issue create --template` cannot load an issue form. In that case, open the matching form in [`.github/ISSUE_TEMPLATE/`](https://github.com/mnaoumov/obsidian-insert-multiple-attachments/tree/HEAD/.github/ISSUE_TEMPLATE), copy every field as a `### <label>` heading in the form's order, and fill in each one. Always state the plugin version, the Obsidian version and your operating system.
 

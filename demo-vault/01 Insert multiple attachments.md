@@ -25,7 +25,7 @@ Manual equivalent of the reset: delete the embeds the command inserted in [Playg
 Manual equivalent of the whole walkthrough:
 
 1. Open [Playground](<./Playground.md>) and place the cursor where the attachments should go.
-2. Run **`Insert Multiple Attachments`: Invoke** from the Command Palette.
+2. Run `Insert Multiple Attachments: Invoke` from the Command Palette.
 3. In the OS picker, select **two or more** files - hold `Ctrl`/`Cmd` (or `Shift`) to multi-select. For a quick test, pick `sample-one.txt` and `sample-two.txt` from this vault's `_assets/sample-attachments/` folder, or select a couple of your own images.
 4. Confirm. Each selected file is copied into the vault's attachment folder (`_assets/attachments/`) and inserted at the cursor as its own embed.
 
@@ -33,7 +33,7 @@ Manual equivalent of the whole walkthrough:
 
 The Command Palette is one of three, and the other two can be turned off if you do not want them — see [03 Settings](<./03 Settings.md>).
 
-- **`Insert Multiple Attachments`: Invoke**
+- `Insert Multiple Attachments: Invoke`
   - from the Command Palette, and bindable to a hotkey like any other command.
 - The **ribbon icon**
   - the paperclip in the left sidebar (`shouldShowRibbonIcon`, on by default).
@@ -42,7 +42,7 @@ The Command Palette is one of three, and the other two can be turned off if you 
 
 ## Images only
 
-**`Insert Multiple Attachments`: Insert multiple images** runs the same flow with a picker that accepts **images only**, so other files are not offered at all. It is a Command Palette command, so it can also take a hotkey or a mobile toolbar button of its own.
+`Insert Multiple Attachments: Insert multiple images` runs the same flow with a picker that accepts **images only**, so other files are not offered at all. It is a Command Palette command, so it can also take a hotkey or a mobile toolbar button of its own.
 
 ```code-button
 ---
@@ -51,14 +51,14 @@ caption: Put the cursor in the playground and run the images-only command
 await require('/demoSetup.ts').insertImagesInPlayground(app);
 ```
 
-Manual equivalent: open [Playground](<./Playground.md>), place the cursor, run **`Insert Multiple Attachments`: Insert multiple images** from the Command Palette, and pick two or more images.
+Manual equivalent: open [Playground](<./Playground.md>), place the cursor, run `Insert Multiple Attachments: Insert multiple images` from the Command Palette, and pick two or more images.
 
 ## On mobile
 
 The plugin works on Android and iOS too, but it does **not** change Obsidian's own attachment button: the paperclip in the mobile toolbar still runs the built-in single-file command. Run the plugin's command instead:
 
-1. From the **Command Palette**: search for **`Insert Multiple Attachments`: Invoke**.
-2. From a **mobile toolbar button of its own**: add the **`Insert Multiple Attachments`: Invoke** command in Obsidian's mobile toolbar options (**Settings → Mobile**), and it gets a button beside the built-in ones.
+1. From the **Command Palette**: search for `Insert Multiple Attachments: Invoke`.
+2. From a **mobile toolbar button of its own**: add the `Insert Multiple Attachments: Invoke` command in Obsidian's mobile toolbar options (**Settings → Mobile**), and it gets a button beside the built-in ones.
 3. From the **ribbon** or the **editor menu**, as on desktop, if those are turned on.
 
 The phone's own file picker opens next. Select several files there (on most pickers, long-press the first one, then tap the rest) and confirm.
