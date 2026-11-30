@@ -1,6 +1,6 @@
 # Insert multiple attachments
 
-Obsidian's built-in **Insert attachment** command opens a file picker that only accepts **one** file. This plugin adds a command that opens a **multi-select** picker instead, so a single run can insert **many attachments at once**.
+Obsidian's built-in `Insert attachment` command opens a file picker that only accepts **one** file. This plugin adds a command that opens a **multi-select** picker instead, so a single run can insert **many attachments at once**.
 
 ## Try it
 
