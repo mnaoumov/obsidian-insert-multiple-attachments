@@ -66,7 +66,7 @@ export class InsertAttachmentsControl {
     this.handleFocusClickBound = this.handleFocusClick.bind(this);
     this.fileEl = this.currentActiveDocument.body.createEl('input', {
       attr: {
-        ...params.accept !== undefined && { accept: params.accept },
+        ...(params.accept !== undefined && { accept: params.accept }),
         multiple: ''
       },
       cls: 'insert-multiple-attachments',
@@ -189,13 +189,13 @@ export class InsertAttachmentsControl {
       changes,
       effects: pendingInsertionEndEffect.of(insertionId),
       userEvent: 'input.paste',
-      ...isUserIdle && {
+      ...(isUserIdle && {
         scrollIntoView: true,
         selection: CodeMirrorEditorSelection.create(
           pendingSelection.ranges.map((range) => CodeMirrorEditorSelection.cursor(changes.mapPos(range.to, 1))),
           pendingSelection.mainIndex
         )
-      }
+      })
     });
 
     if (isUserIdle) {
