@@ -35,7 +35,7 @@ import {
 // listener would not await the inner async work. Stub it to identity (the sanctioned exception) so the test
 // can capture and await the real `handleChange`. `basename`/`extname` are left as the real path utilities.
 vi.mock('@mnaoumov/typescript-lib/async', async (importOriginal) => ({
-  ...await importOriginal<typeof import('@mnaoumov/typescript-lib/async')>(),
+  ...(await importOriginal<typeof import('@mnaoumov/typescript-lib/async')>()),
   convertAsyncToSync: vi.fn(($function: (...$arguments: unknown[]) => unknown) => $function)
 }));
 
