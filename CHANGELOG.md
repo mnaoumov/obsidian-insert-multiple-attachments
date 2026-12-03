@@ -1,5 +1,32 @@
 # CHANGELOG
 
+## 1.6.0
+
+This release has 1 new feature, 1 fix, 1 improvement and 8 documentation changes. 3 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- add an Insert multiple images command with an image-only picker
+
+### Fixed
+
+- **deps:** float @mnaoumov/typescript-dev-toolkit to ^11.1.2
+
+### Improved
+
+- read every picked file at once before saving the batch
+
+### Documentation
+
+- write command names as one code span, never bold
+- **readme:** add the missing comma to the Debugging section
+- write bare command names as code
+- write command names as one code span
+- say the Open demo vault command is desktop-only
+- **readme:** refresh the See also section
+- switch the README badge line to the Obsidian downloads and minimum version badges
+- **changelog:** add the 1.1.10-beta.1 entry and describe the 1.0.0 release
+
 ## 1.5.1
 
 This release has 1 fix and 4 documentation changes. 2 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
