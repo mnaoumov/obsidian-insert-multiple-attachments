@@ -91,10 +91,10 @@ describe('PluginSettingsTab', () => {
     expect(createSettingsTab()).toBeInstanceOf(PluginSettingsTab);
   });
 
-  it('should declare five settings', () => {
+  it('should declare four settings', () => {
     const tab = createSettingsTab();
 
-    const EXPECTED_SETTING_COUNT = 5;
+    const EXPECTED_SETTING_COUNT = 4;
     expect(tab.getSettingDefinitions().length).toBe(EXPECTED_SETTING_COUNT);
   });
 
@@ -107,8 +107,7 @@ describe('PluginSettingsTab', () => {
       'attachmentLinksPrefix',
       'attachmentLinksDelimiter',
       'attachmentLinksSuffix',
-      'shouldShowRibbonIcon',
-      'shouldShowInEditorContextMenu'
+      'shouldShowRibbonIcon'
     ]);
   });
 

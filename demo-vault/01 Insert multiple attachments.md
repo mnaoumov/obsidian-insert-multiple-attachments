@@ -38,7 +38,7 @@ The Command Palette is one of three, and the other two can be turned off if you 
 - The **ribbon icon**
   - the paperclip in the left sidebar (`shouldShowRibbonIcon`, on by default).
 - The **editor right-click menu**
-  - **Insert multiple attachments** (`shouldShowInEditorContextMenu`, on by default).
+  - **Insert multiple attachments** (the **Invoke** switch under **Commands and menus**, on by default).
 
 ## Images only
 

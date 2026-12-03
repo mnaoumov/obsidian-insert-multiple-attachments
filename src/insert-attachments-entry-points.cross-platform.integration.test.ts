@@ -15,7 +15,10 @@
  * collect it and the same flow is verified on each.
  */
 
-import type { MenuItem } from 'obsidian';
+import type {
+  Menu,
+  MenuItem
+} from 'obsidian';
 
 import { evalInObsidian } from 'obsidian-integration-testing';
 import { getTemporaryVault } from 'obsidian-integration-testing/vitest-global-setup-plugin';
@@ -30,6 +33,22 @@ const MENU_ITEM_TITLE = 'Insert multiple attachments';
 
 // Vitest's own timeout, on the Node side of the transport, so the per-closure cap below does not apply to it.
 const TEST_TIMEOUT_IN_MILLISECONDS = 60_000;
+
+interface CommandSwitchesResult {
+  readonly isInMenuByDefault: boolean;
+  readonly isInMenuWhenHidden: boolean;
+  readonly isInSubmenuByDefault: boolean;
+  readonly isInSubmenuWhenGrouped: boolean;
+}
+
+interface LibraryRecordComponent {
+  readonly getLibraryRecordValue: (key: string) => unknown;
+  readonly setLibraryRecordValue: (key: string, value: unknown) => Promise<void>;
+}
+
+interface PluginWithSettingsComponent {
+  readonly pluginSettingsComponent: LibraryRecordComponent;
+}
 
 interface ScenarioResult {
   readonly attachmentAExists: boolean;
@@ -55,6 +74,17 @@ describe('Insert multiple attachments entry points', () => {
     expect(result.itemFound).toBe(true);
     assertAttachmentsInserted(result);
   }, TEST_TIMEOUT_IN_MILLISECONDS);
+
+  it('follows the command switches in the editor context menu', async () => {
+    const result = await runCommandSwitchesScenario();
+
+    expect(result).toEqual({
+      isInMenuByDefault: true,
+      isInMenuWhenHidden: false,
+      isInSubmenuByDefault: false,
+      isInSubmenuWhenGrouped: true
+    });
+  }, TEST_TIMEOUT_IN_MILLISECONDS);
 });
 
 function assertAttachmentsInserted(result: ScenarioResult): void {
@@ -66,6 +96,73 @@ function assertAttachmentsInserted(result: ScenarioResult): void {
   expect(parts).toHaveLength(2);
   expect(parts[0]).toContain(result.fileNameA);
   expect(parts[1]).toContain(result.fileNameB);
+}
+
+async function runCommandSwitchesScenario(): Promise<CommandSwitchesResult> {
+  return evalInObsidian({
+    async callback({
+      app,
+      lib: { waitUntil },
+      menuItemTitle,
+      obsidianModule,
+      pluginId
+    }): Promise<CommandSwitchesResult> {
+      const WAIT_TIMEOUT_IN_MILLISECONDS = 6000;
+      const notePath = `ima-switches-${Date.now().toString()}.md`;
+      const note = await app.vault.create(notePath, '');
+      const plugin: unknown = app.plugins.getPlugin(pluginId);
+      const settingsComponent = (plugin as PluginWithSettingsComponent).pluginSettingsComponent;
+      const originalSwitches = settingsComponent.getLibraryRecordValue('commandSwitches');
+
+      try {
+        await app.workspace.getLeaf(true).openFile(note);
+        await waitUntil({
+          message: 'note did not become the active editor',
+          predicate: () => app.workspace.getActiveViewOfType(obsidianModule.MarkdownView)?.file?.path === notePath,
+          timeoutInMilliseconds: WAIT_TIMEOUT_IN_MILLISECONDS
+        });
+
+        await settingsComponent.setLibraryRecordValue('commandSwitches', undefined);
+        const defaultMenu = buildEditorMenu();
+        await settingsComponent.setLibraryRecordValue('commandSwitches', { shouldAddCommandsToSubmenu: true });
+        const groupedMenu = buildEditorMenu();
+        await settingsComponent.setLibraryRecordValue('commandSwitches', { hiddenCommandIds: ['invoke'] });
+
+        return {
+          isInMenuByDefault: findItem(defaultMenu) !== null,
+          isInMenuWhenHidden: findItem(buildEditorMenu()) !== null,
+          isInSubmenuByDefault: isInSubmenu(defaultMenu),
+          isInSubmenuWhenGrouped: isInSubmenu(groupedMenu)
+        };
+      } finally {
+        await settingsComponent.setLibraryRecordValue('commandSwitches', originalSwitches);
+        await app.fileManager.trashFile(note);
+      }
+
+      function buildEditorMenu(): Menu {
+        const menu = new obsidianModule.Menu();
+        const view = app.workspace.getActiveViewOfType(obsidianModule.MarkdownView);
+        if (view) {
+          app.workspace.trigger('editor-menu', menu, view.editor, view);
+        }
+        return menu;
+      }
+
+      function findItem(menu: Menu): MenuItem | null {
+        return menu.items.find((item): item is MenuItem => 'titleEl' in item && item.titleEl.textContent === menuItemTitle) ?? null;
+      }
+
+      function isInSubmenu(menu: Menu): boolean {
+        const section = findItem(menu)?.section;
+        return section !== undefined && Object.hasOwn(menu.submenuConfigs, section);
+      }
+    },
+    input: {
+      menuItemTitle: MENU_ITEM_TITLE,
+      pluginId: 'insert-multiple-attachments'
+    },
+    vaultPath: getTemporaryVault().path
+  });
 }
 
 async function runInsertScenario(scenarioMode: 'contextMenu' | 'ribbon'): Promise<ScenarioResult> {
