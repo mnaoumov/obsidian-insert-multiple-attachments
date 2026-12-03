@@ -93,8 +93,48 @@ describe('PluginSettingsComponent', () => {
       attachmentLinksDelimiter: '\n\n',
       attachmentLinksPrefix: '',
       attachmentLinksSuffix: '',
-      shouldShowInEditorContextMenu: true,
       shouldShowRibbonIcon: true
+    });
+  });
+
+  describe('retired shouldShowInEditorContextMenu', () => {
+    it('should carry a stored false into the command switches and drop the key', async () => {
+      const dataHandler = new MockDataHandler({ shouldShowInEditorContextMenu: false });
+      const component = new PluginSettingsComponent({ dataHandler, pluginEventSource: createMockPluginEventSource() });
+      await component.loadWithPromises();
+
+      expect(component.getLibraryRecordValue('commandSwitches')).toEqual({ hiddenCommandIds: ['invoke'] });
+      expect(dataHandler.data).toMatchObject({ __obsidianLib: { commandSwitches: { hiddenCommandIds: ['invoke'] } } });
+      expect(dataHandler.data).not.toHaveProperty('shouldShowInEditorContextMenu');
+    });
+
+    it('should hide nothing for the old default', async () => {
+      const component = await createLoadedComponent({ shouldShowInEditorContextMenu: true });
+
+      expect(component.getLibraryRecordValue('commandSwitches')).toBeUndefined();
+    });
+
+    it('should keep the switches already made', async () => {
+      const component = await createLoadedComponent({
+        __obsidianLib: { commandSwitches: { hiddenCommandIds: ['invoke'], shouldAddCommandsToSubmenu: true } },
+        shouldShowInEditorContextMenu: false
+      });
+
+      expect(component.getLibraryRecordValue('commandSwitches')).toEqual({ hiddenCommandIds: ['invoke'], shouldAddCommandsToSubmenu: true });
+    });
+
+    it('should carry a false imported from an old export', async () => {
+      const component = await createLoadedComponent({});
+      await component.importFromJson(JSON.stringify({ shouldShowInEditorContextMenu: false }));
+
+      expect(component.getLibraryRecordValue('commandSwitches')).toEqual({ hiddenCommandIds: ['invoke'] });
+    });
+
+    it('should show the command again when a later import hides nothing', async () => {
+      const component = await createLoadedComponent({ shouldShowInEditorContextMenu: false });
+      await component.importFromJson('{}');
+
+      expect(component.getLibraryRecordValue('commandSwitches')).toBeUndefined();
     });
   });
 });

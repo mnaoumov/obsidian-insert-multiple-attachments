@@ -17,7 +17,14 @@ In the settings UI, spaces are shown as `␣` and newlines as `↵` so whitespac
 
 - `shouldShowRibbonIcon`
   - show the paperclip ribbon icon in the left sidebar. Enabled by default. Clicking it inserts attachments into the active note.
-- `shouldShowInEditorContextMenu`
-  - show the **Insert multiple attachments** item in the editor right-click menu. Enabled by default.
 
-Both entry points run the same action as the `Insert Multiple Attachments: Invoke` command - see [01 Insert multiple attachments](<./01 Insert multiple attachments.md>).
+## Commands and menus
+
+The last section of the settings tab governs the **Insert multiple attachments** item in the editor right-click menu. It is stored in `data.json` under `__obsidianLib.commandSwitches`:
+
+- `hiddenCommandIds`
+  - the commands taken out of the context menus. Empty by default. Turn the **Invoke** switch off, or click **Hide all**, to take the item out; **Reset** brings it back. The command still runs from the Command Palette and its hotkeys.
+- `shouldAddCommandsToSubmenu`
+  - put the item in a submenu named after the plugin instead of listing it in the menu itself. Disabled by default.
+
+Both entry points, the ribbon icon and the menu item, run the same action as the `Insert Multiple Attachments: Invoke` command - see [01 Insert multiple attachments](<./01 Insert multiple attachments.md>).

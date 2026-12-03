@@ -182,11 +182,13 @@ describe('Plugin', () => {
       });
     });
 
-    it('should create PluginSettingsTabComponent with the plugin and settings tab', () => {
+    it('should create PluginSettingsTabComponent with the command handler component, the plugin and settings tab, and no submenu by default', () => {
       const plugin = new Plugin(app, manifest);
       seedAndRun(plugin);
 
       expect(MockPluginSettingsTabComponent).toHaveBeenCalledWith({
+        commandHandlerComponent: castTo<PluginInternals>(plugin).commandHandlerComponent,
+        defaultShouldAddCommandsToSubmenu: false,
         plugin,
         pluginSettingsTab: MockPluginSettingsTab.mock.instances[0]
       });

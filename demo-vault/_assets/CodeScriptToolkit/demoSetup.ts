@@ -10,7 +10,6 @@ interface DemoSettingsPatch {
   readonly attachmentLinksDelimiter?: string;
   readonly attachmentLinksPrefix?: string;
   readonly attachmentLinksSuffix?: string;
-  readonly shouldShowInEditorContextMenu?: boolean;
   readonly shouldShowRibbonIcon?: boolean;
 }
 

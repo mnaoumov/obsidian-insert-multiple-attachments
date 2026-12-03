@@ -16,6 +16,11 @@ interface InvokeCommandHandlerConstructorParams {
   readonly pluginSettingsComponent: PluginSettingsComponent;
 }
 
+/**
+ * The id of the `Invoke` command.
+ */
+export const INVOKE_COMMAND_ID = 'invoke';
+
 export class InvokeCommandHandler extends EditorCommandHandler {
   private readonly app: App;
   private readonly pluginNoticeComponent: PluginNoticeComponent;
@@ -25,7 +30,7 @@ export class InvokeCommandHandler extends EditorCommandHandler {
     super({
       editorMenuItemName: 'Insert multiple attachments',
       icon: 'lucide-paperclip',
-      id: 'invoke',
+      id: INVOKE_COMMAND_ID,
       name: 'Invoke'
     });
     this.app = params.app;
@@ -43,6 +48,6 @@ export class InvokeCommandHandler extends EditorCommandHandler {
   }
 
   protected override shouldAddToEditorMenu(): boolean {
-    return this.pluginSettingsComponent.settings.shouldShowInEditorContextMenu;
+    return true;
   }
 }

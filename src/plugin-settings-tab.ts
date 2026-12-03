@@ -74,18 +74,6 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
             });
           });
         }
-      }),
-      this.settingEx({
-        desc: 'Show an item in the editor right-click menu to insert multiple attachments.',
-        name: 'Show in editor context menu',
-        render: (setting) => {
-          setting.addToggle((toggle) => {
-            this.bind({
-              propertyName: 'shouldShowInEditorContextMenu',
-              valueComponent: toggle
-            });
-          });
-        }
       })
     ];
   }
