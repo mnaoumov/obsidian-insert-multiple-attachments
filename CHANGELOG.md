@@ -1,5 +1,13 @@
 # CHANGELOG
 
+## 1.7.0
+
+This release has 1 new feature. 2 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **settings:** add the command switches for the context-menu command
+
 ## 1.6.0
 
 This release has 1 new feature, 1 fix, 1 improvement and 8 documentation changes. 3 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
