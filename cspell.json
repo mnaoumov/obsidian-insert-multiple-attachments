@@ -19,7 +19,11 @@
     "pmpm",
     "tsbuildinfo",
     "unvalidated",
-    "wdio"
+    "wdio",
+    "dprint",
+    "edgedriver",
+    "esbuild",
+    "geckodriver"
   ],
   "ignoreWords": [],
   "import": [],
