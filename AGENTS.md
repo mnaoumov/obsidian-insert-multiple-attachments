@@ -63,6 +63,10 @@ Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing 
 
 `npm run test:integration:desktop:performance` runs `insert-attachments-batch.desktop-performance.integration.test.ts` on a vault that `scripts/vitest-global-setup-performance.ts` fills with empty notes before Obsidian opens it. `IMA_PERF_FILLER_FILE_COUNT` sets how many (default 20,000; `0` for a quick run). On a loaded machine a 20,000-note vault can miss the harness's fixed 30 s layout-ready window, so set a smaller count there.
 
+### The README hero film
+
+`src/captures/insert-many.desktop-capture.integration.test.ts` records it, and `npm run capture:films` encodes it into `images/films/` (`npm run build` first: the stale-build guard refuses an older build). It opens the command palette on the `Invoke` command, then picks four SVGs through the real file input with the OS dialog suppressed, as the store screenshots do. The last step deletes the saved files, puts the note's text back and reopens it in a fresh tab with the editor blurred, so `encode-demo-films --loop=fail` sees the last frame equal the first. The `capture-films:desktop` and `capture-screenshots:desktop` projects in `scripts/vitest-config.ts` each name their own files, so one capture never re-records the other.
+
 ### The mobile screenshot capture suite
 
 `npm run capture:screenshots` writes the two community-store mobile frames. The two frames are captured by **different routes on purpose**, and the difference is load-bearing:
