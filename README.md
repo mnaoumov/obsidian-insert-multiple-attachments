@@ -2,47 +2,73 @@
 
 [![Buy Me a Coffee](https://img.shields.io/badge/Buy%20Me%20a%20Coffee-ffdd00?logo=buy-me-a-coffee&logoColor=black)](https://www.buymeacoffee.com/mnaoumov) [![GitHub release](https://img.shields.io/github/v/release/mnaoumov/obsidian-insert-multiple-attachments)](https://github.com/mnaoumov/obsidian-insert-multiple-attachments/releases) [![Obsidian downloads](https://img.shields.io/badge/dynamic/json?url=https%3A%2F%2Fraw.githubusercontent.com%2Fobsidianmd%2Fobsidian-releases%2Fmaster%2Fcommunity-plugin-stats.json&query=%24%5B%27insert-multiple-attachments%27%5D.downloads&label=Obsidian%20downloads)](https://community.obsidian.md/plugins/insert-multiple-attachments) [![Minimum Obsidian version](https://img.shields.io/github/manifest-json/minAppVersion/mnaoumov/obsidian-insert-multiple-attachments?label=Obsidian)](https://github.com/mnaoumov/obsidian-insert-multiple-attachments/blob/main/manifest.json) [![Coverage: 100%](https://img.shields.io/badge/coverage-100%25-brightgreen)](https://github.com/mnaoumov/obsidian-insert-multiple-attachments)
 
-[Obsidian](https://obsidian.md/)'s built-in `Insert attachment` command opens a file picker that accepts exactly one file. Attaching six screenshots to a note therefore means running it six times, each with its own dialog.
+Inserts many attachments at once: one multi-select picker, and every chosen file is saved and embedded at the cursor.
 
-This plugin adds a command that opens a **multi-select** picker instead: choose as many files as you like, and every one is saved as an attachment and embedded at the cursor in a single run.
+<!-- markdownlint-disable MD033 -->
+
+<a href="https://github.com/mnaoumov/obsidian-insert-multiple-attachments/blob/HEAD/images/films/insert-many.mp4"><picture><source media="(prefers-reduced-motion: reduce)" srcset="https://raw.githubusercontent.com/mnaoumov/obsidian-insert-multiple-attachments/HEAD/images/films/insert-many.png"><img src="images/films/insert-many.gif" alt="The Insert Multiple Attachments command is run from the Command Palette, four files are picked, and the note gains an embed for each of them" width="600"></picture></a>
+
+<!-- markdownlint-enable MD033 -->
+
+- Pick as many files as you like in one picker, where Obsidian's `Insert attachment` takes one.
+- Every file is saved to your vault's attachment folder and embedded at the cursor.
+- Run it from the Command Palette, the ribbon, the editor right-click menu or a mobile toolbar button.
+- Choose the text around the embeds: a prefix, a delimiter and a suffix.
+
+## Quick start
+
+1. Install the plugin from [the official Community Plugins repository](https://community.obsidian.md/plugins/insert-multiple-attachments) and enable it.
+2. Put the cursor in a note and run `Insert Multiple Attachments: Invoke` from the Command Palette.
+3. Select two or more files in the picker: each one is embedded at the cursor.
+
+The documentation is an interactive demo vault, with buttons that run each command on its playground note. You can open it by:
+
+1. [Browsing it online](https://mnaoumov.dev/obsidian-insert-multiple-attachments/), with nothing installed.
+2. Running the `Insert Multiple Attachments: Open demo vault` command, on desktop.
+3. Downloading `insert-multiple-attachments-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-insert-multiple-attachments/releases).
+
+## Feature tour
+
+### Insert many attachments at once
+
+The command opens a multi-select picker, saves every chosen file as an attachment, exactly where Obsidian's single-file command would put it, and embeds each at the cursor in one run. `Insert Multiple Attachments: Insert multiple images` does the same with a picker that offers images only.
 
 <!-- markdownlint-disable MD033 -->
 
 <a href="https://github.com/mnaoumov/obsidian-insert-multiple-attachments/blob/HEAD/images/screenshots/screenshot-desktop-1.png"><img src="images/screenshots/screenshot-desktop-1.png" alt="Pick 4 files, get 4 attachments in one run" width="600"></a>
 
-<details>
-<summary>More screenshots</summary>
+<!-- markdownlint-enable MD033 -->
 
-<div>
+More: [Insert multiple attachments](https://mnaoumov.dev/obsidian-insert-multiple-attachments/guides/insert-multiple-attachments/)
+
+### Three ways to run it
+
+Besides the Command Palette, the paperclip in the ribbon and the **Insert multiple attachments** entry in the editor right-click menu run it too, and each can be switched off. On mobile, Obsidian's own toolbar paperclip stays single-file, so add the command as a mobile toolbar button of its own.
+
+<!-- markdownlint-disable MD033 -->
+
 <a href="https://github.com/mnaoumov/obsidian-insert-multiple-attachments/blob/HEAD/images/screenshots/screenshot-desktop-2.png"><img src="images/screenshots/screenshot-desktop-2.png" alt="Or reach it from the editor right-click menu" width="600"></a>
-<a href="https://github.com/mnaoumov/obsidian-insert-multiple-attachments/blob/HEAD/images/screenshots/screenshot-mobile-1.png"><img src="images/screenshots/screenshot-mobile-1.png" alt="Pick 4 files, get 4 attachments in one run" width="270"></a>
-<a href="https://github.com/mnaoumov/obsidian-insert-multiple-attachments/blob/HEAD/images/screenshots/screenshot-mobile-2.png"><img src="images/screenshots/screenshot-mobile-2.png" alt="One command, and the phone picker takes it from there" width="270"></a>
-</div>
-
-</details>
 
 <!-- markdownlint-enable MD033 -->
 
-## Demo vault
+More: [Insert multiple attachments](https://mnaoumov.dev/obsidian-insert-multiple-attachments/guides/insert-multiple-attachments/)
 
-**The documentation is a demo vault.** Every feature has a note that explains what it does and why you would want it, with sample files ready to insert.
+### Link formatting
 
-**[Start reading here](<./demo-vault/00 Start.md>)** — it is plain markdown, so it works on `GitHub` with nothing installed.
+A prefix, a delimiter between the embeds and a suffix decide how the embeds come out: each on its own paragraph by default, or a list, a gallery row, or whatever the note needs.
 
-A copy of the vault ships with every release. You can access it via any of the following:
+More: [Link formatting](https://mnaoumov.dev/obsidian-insert-multiple-attachments/guides/link-formatting/)
 
-1. Running the `Insert Multiple Attachments: Open demo vault` command, on desktop. The command is not available on mobile, so use the next option there.
-2. Downloading `insert-multiple-attachments-demo-vault.zip` from the [Releases](https://github.com/mnaoumov/obsidian-insert-multiple-attachments/releases). It unzips into a single `insert-multiple-attachments-demo-vault-<version>` folder.
-3. Browsing its source in [`demo-vault/`](./demo-vault/README.md) in this repository.
+## Documentation
 
-## What it does
-
-- **Insert many attachments at once**, from the Command Palette, the ribbon paperclip, or the editor right-click menu — the last two switchable off if you do not want them. On mobile, Obsidian's own toolbar paperclip stays single-file: run the command, or add it as a mobile toolbar button. [01 Insert multiple attachments](<./demo-vault/01 Insert multiple attachments.md>)
-- **Insert many images at once** with `Insert Multiple Attachments: Insert multiple images`, whose picker accepts images only. [01 Insert multiple attachments](<./demo-vault/01 Insert multiple attachments.md>)
-- **Control the text around the links** — a prefix, a delimiter between them, and a suffix — so six embeds can come out as a list, a gallery row, or whatever your note needs. [02 Link formatting](<./demo-vault/02 Link formatting.md>)
-- **Every setting**, by the key it is stored under. [03 Settings](<./demo-vault/03 Settings.md>)
-
-Each file lands in your vault's own attachment folder, exactly as Obsidian's single-file command would put it there.
+- [Documentation](https://mnaoumov.dev/obsidian-insert-multiple-attachments/): the demo vault as a website, one guide per feature.
+- [Insert multiple attachments](https://mnaoumov.dev/obsidian-insert-multiple-attachments/guides/insert-multiple-attachments/): the commands, the three ways to run them, and mobile.
+- [Link formatting](https://mnaoumov.dev/obsidian-insert-multiple-attachments/guides/link-formatting/): the prefix, the delimiter and the suffix, with examples.
+- [Settings](https://mnaoumov.dev/obsidian-insert-multiple-attachments/guides/settings/): every setting, by the key it is stored under.
+- [Debugging](https://mnaoumov.dev/obsidian-lib/guides/debugging/): debug messages for this plugin (id: `insert-multiple-attachments`) are hidden by default.
+- [Changelog](https://github.com/mnaoumov/obsidian-insert-multiple-attachments/blob/HEAD/CHANGELOG.md)
+- [Contributing](https://github.com/mnaoumov/obsidian-insert-multiple-attachments/blob/HEAD/CONTRIBUTING.md)
+- [Beta versions](https://github.com/mnaoumov/obsidian-insert-multiple-attachments/releases): install the latest beta with [BRAT](https://community.obsidian.md/plugins/obsidian42-brat), by clicking [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-insert-multiple-attachments).
 
 ## See also
 
@@ -57,32 +83,6 @@ Each file lands in your vault's own attachment folder, exactly as Obsidian's sin
 | [`Simple Image Inserter`](https://community.obsidian.md/plugins/simple-image-inserter) | Multi-image picker; one full-path Obsidian link embed per line | Broader than it: any file type, not only images; follows link-format settings; configurable surrounding text |
 
 Last searched for similar plugins on 2026-11-21.
-
-## Installation
-
-The plugin is available in [the official Community Plugins repository](https://community.obsidian.md/plugins/insert-multiple-attachments).
-
-### Beta versions
-
-To install the latest beta release of this plugin (regardless if it is available in [the official Community Plugins repository](https://community.obsidian.md) or not), follow these steps:
-
-1. Ensure you have the [BRAT plugin](https://community.obsidian.md/plugins/obsidian42-brat) installed and enabled.
-2. Click [Install via BRAT](https://intradeus.github.io/http-protocol-redirector?r=obsidian://brat?plugin=https://github.com/mnaoumov/obsidian-insert-multiple-attachments).
-3. An Obsidian pop-up window should appear. In the window, click the `Add plugin` button once and wait a few seconds for the plugin to install.
-
-## Debugging
-
-By default, debug messages for this plugin (id: `insert-multiple-attachments`) are hidden.
-
-If you need to enable them, refer to the [documentation](https://mnaoumov.dev/obsidian-lib/guides/debugging/).
-
-## Changelog
-
-All notable changes to this project will be documented in the [CHANGELOG](./CHANGELOG.md).
-
-## Contributing
-
-Contributions are welcome — see [CONTRIBUTING](./CONTRIBUTING.md) to get set up.
 
 ## Support
 
