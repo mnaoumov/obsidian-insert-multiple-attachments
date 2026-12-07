@@ -52,6 +52,11 @@ Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing 
   - `styles/main.scss` — plugin styles; `styles/scss.d.ts` — `SCSS` module type declaration.
 - **`main` field** points to `src/main.ts` (Obsidian plugin source entry; built artifact is `dist/build/main.js`, not published to `npm`).
 
+## The documentation site
+
+- **`https://mnaoumov.dev/obsidian-insert-multiple-attachments/` is the demo vault, built by `npm run docs:build`** (`@mnaoumov/obsidian-dev-toolkit`'s `buildPluginDocsSite`, configured in `scripts/docs-site-config.ts`). `00 Start.md` is the index and every other root note a guide page, so the README's `More:` and Documentation links point at `guides/<slug>/`, the slug being the note name without its number. Rename a note and those links break.
+- **`.github/workflows/build-pages.yml` deploys it** on a published release and on a manual dispatch from `main` (`gh workflow run build-pages.yml --ref main`). Pages takes its source from `GitHub Actions`. The build owns `docs/src/content/docs/index.md`, `guides/`, `vault/`, `docs/public/vault-files/` and `docs/public/og/`, all gitignored.
+
 ## Testing notes
 
 ### The performance suite
