@@ -1,7 +1,6 @@
 {
   "name": "insert-multiple-attachments",
   "version": "1.7.0",
-  "description": "Allows to insert multiple attachments at a time",
   "keywords": [],
   "homepage": "https://mnaoumov.dev/obsidian-insert-multiple-attachments/",
   "bugs": "https://github.com/mnaoumov/obsidian-insert-multiple-attachments/issues",
