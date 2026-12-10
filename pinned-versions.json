@@ -36,6 +36,13 @@
       "expect": "^2.2.0",
       "manualCheck": "The check reads @wdio/utils's own declared range, not a version, because that range is what makes the override necessary. When it moves to ^3 or later, @wdio/utils no longer pulls extract-zip on its own and this override can be deleted along with this entry. A `require('@wdio/utils/package.json')` check would not work - its exports map does not expose package.json - hence the readFileSync form, which resolves relative to the package root the sweep runs from."
     },
+    "css-what": {
+      "section": "overrides",
+      "why": "Clears GHSA-4x64-245j-54h4, GHSA-2xp8-p559-r942 and GHSA-9j36-46c5-8qff (css-what < 8.1.0; patched 8.1.0). Dev-only: reached through astro -> svgo -> css-select (the docs site) and obsidian-integration-testing -> webdriverio -> cheerio -> cheerio-select (integration tests), whose ranges still ask for ^7 or older, so no npm update reaches the fix. NEVER take the npm audit fix --force remedy.",
+      "check": "node -e \"const fs=require('node:fs');for(const p of ['svgo','cheerio-select'])console.log(JSON.parse(fs.readFileSync('node_modules/'+p+'/package.json','utf8')).dependencies['css-what'])\"",
+      "expect": "^7.0.0\n^6.1.0",
+      "manualCheck": "Remove the override when svgo, css-select and cheerio-select admit css-what 8.1.0 or later. Re-run npm audit, check:dependencies and docs:build."
+    },
     "deepmerge-ts": {
       "section": "overrides",
       "why": "Clears GHSA-ggr8-5vv4-36mx (deepmerge-ts stack exhaustion when merging recursive object graphs), patched in 8.0.0. Reached only transitively, through webdriverio -> @wdio/config / @wdio/utils / webdriver, and no direct bump gets there: every wdio package still declares deepmerge-ts@^7.0.3, the newest release included. NEVER take the `npm audit fix --force` remedy: it downgrades obsidian-integration-testing from 10.x to 1.1.2. The forced major is safe for these consumers. 8.0.0 breaks by renaming the mergeInfo system and aligning the customization shorthand, and a scan of the whole installed tree found only two bindings in use, `deepmerge` and `deepmergeCustom`. Both `deepmergeCustom` shapes present were run against 7.1.6 and 8.0.1 and produce identical output: @wdio/config's `mergeArrays` handler, which reads `meta.key` and returns `utils.actions.defaultMerge`, and webdriver's `deepmergeCustom({ mergeArrays: false })`.",
@@ -56,6 +63,13 @@
       "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/micromark-extension-math/package.json','utf8')).dependencies.katex)\"",
       "expect": "^0.16.0",
       "manualCheck": "The check reads the range micromark-extension-math declares, which is what makes the override necessary. When it admits 0.18.2 or later, delete the override and this entry together, then confirm with `npm audit` and `npm run lint:md`."
+    },
+    "obsidian-integration-testing": {
+      "section": "devDependencies",
+      "why": "Held on 18.4 (tilde) so the sweep does not float it to 19.0.0, which npm cannot resolve: @mnaoumov/obsidian-lib 13.2.0 peers on obsidian-integration-testing ^18.1.0 only.",
+      "check": "node -e \"const fs=require('node:fs');console.log(JSON.parse(fs.readFileSync('node_modules/@mnaoumov/obsidian-lib/package.json','utf8')).peerDependencies['obsidian-integration-testing'])\"",
+      "expect": "^18.1.0",
+      "manualCheck": "Go back to a caret range, and float to ^19, once an obsidian-lib release admits ^19.0.0. Re-run the sweep and the integration suites."
     },
     "typescript": {
       "section": "overrides",

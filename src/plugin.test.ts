@@ -189,6 +189,7 @@ describe('Plugin', () => {
       expect(MockPluginSettingsTabComponent).toHaveBeenCalledWith({
         commandHandlerComponent: castTo<PluginInternals>(plugin).commandHandlerComponent,
         defaultShouldAddCommandsToSubmenu: false,
+        gitHubRepo: 'mnaoumov/obsidian-insert-multiple-attachments',
         plugin,
         pluginSettingsTab: MockPluginSettingsTab.mock.instances[0]
       });
