@@ -31,6 +31,7 @@ Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing 
 | Integration tests | `npm run test:integration` |
 | Branch gate       | `npm run gate`             |
 | Commit (wizard)   | `npm run commit`           |
+| Release (local)   | `npm run release`          |
 
 ## Architecture
 
@@ -56,6 +57,12 @@ Filing from the CLI or the API (`gh issue create --body`, or an AI agent filing 
 
 - **`https://mnaoumov.dev/obsidian-insert-multiple-attachments/` is the demo vault, built by `npm run docs:build`** (`@mnaoumov/obsidian-dev-toolkit`'s `buildPluginDocsSite`, configured in `scripts/docs-site-config.ts`). `00 Start.md` is the index and every other root note a guide page, so the README's `More:` and Documentation links point at `guides/<slug>/`, the slug being the note name without its number. Rename a note and those links break.
 - **`.github/workflows/build-pages.yml` deploys it** on a published release and on a manual dispatch from `main` (`gh workflow run build-pages.yml --ref main`). Pages takes its source from `GitHub Actions`. The build owns `docs/src/content/docs/index.md`, `guides/`, `vault/`, `docs/public/vault-files/` and `docs/public/og/`, all gitignored.
+
+## Releasing
+
+- **A release is cut by `.github/workflows/release.yml`**, a `workflow_dispatch` caller of `@mnaoumov/obsidian-dev-toolkit`'s `obsidian-plugin-release.yml` in bump mode: `gh workflow run release.yml -f bump=<major|minor|patch|x.y.z>`, with `-f dry-run=true` to stop after the release script's dry run. It runs the gate on the head of `main`, pushes the tag, publishes and attests the release, and only then fast-forwards `main`. The local entry is `npm run release` (the script was `version` until 2026-12-10).
+- **The workflow does not run the desktop integration suite yet.** A Linux runner has no Obsidian, and `scripts/vitest-config.ts` does not download one there, so the caller passes no `integration-command`. Run `npm run test:integration:desktop` locally before a release.
+- **The bump answers for every commit since the last tag.** The release script refuses a `patch` when a `feat` is unreleased, so pick the bump from the whole range, not from the change at hand.
 
 ## Testing notes
 

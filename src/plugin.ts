@@ -27,6 +27,7 @@ export class Plugin extends PluginBase {
         commandHandlerComponent: this.commandHandlerComponent,
         // The plugin adds one context-menu item, so a submenu would only bury it one level deeper.
         defaultShouldAddCommandsToSubmenu: false,
+        gitHubRepo: 'mnaoumov/obsidian-insert-multiple-attachments',
         plugin: this,
         pluginSettingsTab: new PluginSettingsTab({
           plugin: this,

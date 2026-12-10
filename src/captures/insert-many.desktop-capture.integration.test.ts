@@ -107,10 +107,11 @@ beforeAll(async () => {
     poll({ app, notePath }): boolean {
       return Boolean(app.vault.getFileByPath(notePath));
     },
-    async start({ app, attachmentFolder, explorerWidthInPixels }): Promise<void> {
-      app.vault.setConfig('showInlineTitle', false);
+    async start({ app, attachmentFolder, explorerWidthInPixels, lib: { useVaultConfig } }): Promise<void> {
+      // Set through the harness rather than `vault.setConfig`, so a late `vault.reloadConfig` cannot undo it
+      // mid-film.
+      await useVaultConfig({ values: { attachmentFolderPath: attachmentFolder, showInlineTitle: false } });
       app.updateInlineTitleDisplay();
-      app.vault.setConfig('attachmentFolderPath', attachmentFolder);
 
       // The vault switcher would show the harness's generated `temp-vault-XXXXXX` name, and the placeholder
       // note that keeps the attachment folder alive is no part of the story.

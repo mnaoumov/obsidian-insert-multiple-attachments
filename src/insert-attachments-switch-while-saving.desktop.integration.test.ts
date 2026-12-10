@@ -55,7 +55,7 @@ async function runSwitchWhileSavingScenario(): Promise<SwitchWhileSavingResult> 
     async callback({
       app,
       commandId,
-      lib: { waitUntil },
+      lib: { useVaultConfig, waitUntil },
       obsidianModule
     }): Promise<SwitchWhileSavingResult> {
       // Under the transport's ~30s per-closure cap: each wait is on sub-second work.
@@ -71,8 +71,7 @@ async function runSwitchWhileSavingScenario(): Promise<SwitchWhileSavingResult> 
       const note = await app.vault.create(`${noteFolder}/note.md`, 'hello world');
       const otherNote = await app.vault.create(`${otherNoteFolder}/other.md`, 'other note');
 
-      const originalAttachmentFolderPath = app.vault.getConfig('attachmentFolderPath');
-      app.vault.setConfig('attachmentFolderPath', './');
+      const attachmentFolderOverride = await useVaultConfig({ values: { attachmentFolderPath: './' } });
 
       const leaf = app.workspace.getLeaf(true);
       await leaf.openFile(note);
@@ -138,7 +137,7 @@ async function runSwitchWhileSavingScenario(): Promise<SwitchWhileSavingResult> 
         restoreSaveAttachment();
         Reflect.deleteProperty(HTMLInputElement.prototype, 'click');
         document.querySelector('input.insert-multiple-attachments')?.remove();
-        app.vault.setConfig('attachmentFolderPath', originalAttachmentFolderPath);
+        await attachmentFolderOverride.restore();
       }
 
       const noteContent = await app.vault.read(note);
