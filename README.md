@@ -13,6 +13,7 @@ Inserts many attachments at once: one multi-select picker, and every chosen file
 - Pick as many files as you like in one picker, where Obsidian's `Insert attachment` takes one.
 - Every file is saved to your vault's attachment folder and embedded at the cursor.
 - Run it from the Command Palette, the ribbon, the editor right-click menu or a mobile toolbar button.
+- Optionally let it replace Obsidian's `Insert attachment`, so that command's hotkey and toolbar button open the multi-file picker too.
 - Choose the text around the embeds: a prefix, a delimiter and a suffix.
 
 ## Quick start

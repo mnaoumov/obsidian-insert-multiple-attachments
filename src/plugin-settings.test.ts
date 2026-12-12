@@ -30,4 +30,10 @@ describe('PluginSettings', () => {
 
     expect(settings.shouldShowRibbonIcon).toBe(true);
   });
+
+  it('should have shouldReplaceInsertAttachment default to false', () => {
+    const settings = new PluginSettings();
+
+    expect(settings.shouldReplaceInsertAttachment).toBe(false);
+  });
 });
