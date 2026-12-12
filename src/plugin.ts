@@ -8,6 +8,7 @@ import { PluginRibbonIconRegistrar } from '@mnaoumov/obsidian-lib/ribbon-icon-re
 
 import { InsertImagesCommandHandler } from './command-handlers/insert-images-command-handler.ts';
 import { InvokeCommandHandler } from './command-handlers/invoke-command-handler.ts';
+import { InsertAttachmentReplacementComponent } from './insert-attachment-replacement-component.ts';
 import { getPendingInsertionExtension } from './pending-insertion-field.ts';
 import { PluginSettingsComponent } from './plugin-settings-component.ts';
 import { PluginSettingsTab } from './plugin-settings-tab.ts';
@@ -22,6 +23,15 @@ export class Plugin extends PluginBase {
       })
     );
     this.pluginSettingsComponent = pluginSettingsComponent;
+    const insertAttachmentReplacementComponent = this.addChild(
+      new InsertAttachmentReplacementComponent({
+        app: this.app,
+        pluginId: this.manifest.id,
+        pluginName: this.manifest.name,
+        pluginNoticeComponent: this.pluginNoticeComponent,
+        pluginSettingsComponent
+      })
+    );
     this.addChild(
       new PluginSettingsTabComponent({
         commandHandlerComponent: this.commandHandlerComponent,
@@ -30,6 +40,7 @@ export class Plugin extends PluginBase {
         gitHubRepo: 'mnaoumov/obsidian-insert-multiple-attachments',
         plugin: this,
         pluginSettingsTab: new PluginSettingsTab({
+          insertAttachmentReplacementComponent,
           plugin: this,
           pluginSettingsComponent
         })

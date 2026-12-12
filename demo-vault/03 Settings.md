@@ -17,6 +17,8 @@ In the settings UI, spaces are shown as `␣` and newlines as `↵` so whitespac
 
 - `shouldShowRibbonIcon`
   - show the paperclip ribbon icon in the left sidebar. Enabled by default. Clicking it inserts attachments into the active note.
+- `shouldReplaceInsertAttachment`
+  - **Replace the built-in `Insert attachment`**. Disabled by default. When on, Obsidian's `Insert attachment` command runs `Insert Multiple Attachments: Invoke` instead: its hotkey and the mobile toolbar button bound to it open the multi-file picker, and the Command Palette lists only the plugin's command. The built-in command stays in **Settings -> Hotkeys**, so its hotkey can still be edited there. While the setting is off, the plugin offers the choice once in a notice: **Replace the built-in `Insert attachment` (recommended)** or **Keep both**.
 
 ## Commands and menus
 

@@ -25,6 +25,7 @@ import {
 
 import { InsertImagesCommandHandler } from './command-handlers/insert-images-command-handler.ts';
 import { InvokeCommandHandler } from './command-handlers/invoke-command-handler.ts';
+import { InsertAttachmentReplacementComponent } from './insert-attachment-replacement-component.ts';
 import { PluginSettingsComponent } from './plugin-settings-component.ts';
 import { PluginSettingsTab } from './plugin-settings-tab.ts';
 import { Plugin } from './plugin.ts';
@@ -75,6 +76,10 @@ vi.mock('@mnaoumov/obsidian-lib/ribbon-icon-registrar', () => ({
   PluginRibbonIconRegistrar: vi.fn()
 }));
 
+vi.mock('./insert-attachment-replacement-component.ts', async () => ({
+  InsertAttachmentReplacementComponent: await loadableComponentStub()
+}));
+
 vi.mock('./plugin-settings-tab.ts', () => ({
   PluginSettingsTab: vi.fn()
 }));
@@ -103,6 +108,7 @@ const MockOpenDemoVaultCommandHandler = vi.mocked(OpenDemoVaultCommandHandler);
 const MockPluginSettingsComponent = vi.mocked(PluginSettingsComponent);
 const MockPluginSettingsTab = vi.mocked(PluginSettingsTab);
 const MockRibbonIconComponent = vi.mocked(RibbonIconComponent);
+const MockInsertAttachmentReplacementComponent = vi.mocked(InsertAttachmentReplacementComponent);
 const MockPluginRibbonIconRegistrar = vi.mocked(PluginRibbonIconRegistrar);
 
 const manifest: PluginManifest = {
@@ -172,11 +178,25 @@ describe('Plugin', () => {
       });
     });
 
-    it('should create PluginSettingsTab with the plugin and settings component', () => {
+    it('should create InsertAttachmentReplacementComponent with the app, plugin identity, notice component and settings component', () => {
+      const plugin = new Plugin(app, manifest);
+      seedAndRun(plugin);
+
+      expect(MockInsertAttachmentReplacementComponent).toHaveBeenCalledWith({
+        app,
+        pluginId: manifest.id,
+        pluginName: manifest.name,
+        pluginNoticeComponent,
+        pluginSettingsComponent: instanceOf(MockPluginSettingsComponent)
+      });
+    });
+
+    it('should create PluginSettingsTab with the plugin, settings component and replacement component', () => {
       const plugin = new Plugin(app, manifest);
       seedAndRun(plugin);
 
       expect(MockPluginSettingsTab).toHaveBeenCalledWith({
+        insertAttachmentReplacementComponent: instanceOf(MockInsertAttachmentReplacementComponent),
         plugin,
         pluginSettingsComponent: instanceOf(MockPluginSettingsComponent)
       });
@@ -255,7 +275,7 @@ describe('Plugin', () => {
       ]);
     });
 
-    it('should add the three plugin components as children', () => {
+    it('should add the four plugin components as children', () => {
       const plugin = new Plugin(app, manifest);
       const addChildSpy = vi.spyOn(plugin, 'addChild');
       seedAndRun(plugin);
@@ -263,8 +283,9 @@ describe('Plugin', () => {
       expect(addChildSpy).toHaveBeenCalledWith(instanceOf(MockPluginSettingsComponent));
       expect(addChildSpy).toHaveBeenCalledWith(instanceOf(MockPluginSettingsTabComponent));
       expect(addChildSpy).toHaveBeenCalledWith(instanceOf(MockRibbonIconComponent));
+      expect(addChildSpy).toHaveBeenCalledWith(instanceOf(MockInsertAttachmentReplacementComponent));
 
-      const EXPECTED_ADD_CHILD_CALLS = 3;
+      const EXPECTED_ADD_CHILD_CALLS = 4;
       expect(addChildSpy).toHaveBeenCalledTimes(EXPECTED_ADD_CHILD_CALLS);
     });
   });

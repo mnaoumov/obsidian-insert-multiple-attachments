@@ -52,7 +52,14 @@ function createSettingsTab(): PluginSettingsTab {
       asyncEventSource: { offref: vi.fn() }
     })))
   });
-  return new PluginSettingsTab({ plugin, pluginSettingsComponent });
+  const insertAttachmentReplacementComponent = {
+    getSettingDescription: (): DocumentFragment =>
+      createFragment((fragment) => {
+        fragment.appendText('Insert attachment description');
+      }),
+    getSettingName: (): string => 'Replace the built-in Insert attachment'
+  };
+  return new PluginSettingsTab({ insertAttachmentReplacementComponent, plugin, pluginSettingsComponent });
 }
 
 function findPrefixBind(): BindCapture {
@@ -91,10 +98,10 @@ describe('PluginSettingsTab', () => {
     expect(createSettingsTab()).toBeInstanceOf(PluginSettingsTab);
   });
 
-  it('should declare four settings', () => {
+  it('should declare five settings', () => {
     const tab = createSettingsTab();
 
-    const EXPECTED_SETTING_COUNT = 4;
+    const EXPECTED_SETTING_COUNT = 5;
     expect(tab.getSettingDefinitions().length).toBe(EXPECTED_SETTING_COUNT);
   });
 
@@ -107,8 +114,17 @@ describe('PluginSettingsTab', () => {
       'attachmentLinksPrefix',
       'attachmentLinksDelimiter',
       'attachmentLinksSuffix',
-      'shouldShowRibbonIcon'
+      'shouldShowRibbonIcon',
+      'shouldReplaceInsertAttachment'
     ]);
+  });
+
+  it('should name the replacement setting with the replacement component text', () => {
+    const tab = createSettingsTab();
+
+    const definition = tab.getSettingDefinitions().at(-1);
+
+    expect(definition).toMatchObject({ name: 'Replace the built-in Insert attachment' });
   });
 
   it('should convert newline to a visible enter character when reading from plugin settings', () => {

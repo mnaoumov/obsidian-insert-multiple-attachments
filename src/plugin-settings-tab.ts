@@ -1,3 +1,4 @@
+import type { PluginSettingsTabBaseConstructorParams } from '@mnaoumov/obsidian-lib/plugin/plugin-settings-tab';
 import type {
   SettingDefinitionItem,
   TextComponent
@@ -6,12 +7,26 @@ import type {
 import { PluginSettingsTabBase } from '@mnaoumov/obsidian-lib/plugin/plugin-settings-tab';
 import { replace } from '@mnaoumov/typescript-lib/string';
 
+import type { InsertAttachmentReplacementComponent } from './insert-attachment-replacement-component.ts';
 import type { PluginSettings } from './plugin-settings.ts';
+
+type InsertAttachmentSettingTextProvider = Pick<InsertAttachmentReplacementComponent, 'getSettingDescription' | 'getSettingName'>;
+
+interface PluginSettingsTabConstructorParams extends PluginSettingsTabBaseConstructorParams<PluginSettings> {
+  readonly insertAttachmentReplacementComponent: InsertAttachmentSettingTextProvider;
+}
 
 const VISIBLE_SPACE_CHARACTER = '␣';
 const VISIBLE_ENTER_CHARACTER = '↵';
 
 export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
+  private readonly insertAttachmentReplacementComponent: InsertAttachmentSettingTextProvider;
+
+  public constructor(params: PluginSettingsTabConstructorParams) {
+    super(params);
+    this.insertAttachmentReplacementComponent = params.insertAttachmentReplacementComponent;
+  }
+
   protected override getSettingDefinitionItems(): SettingDefinitionItem[] {
     return [
       this.settingEx({
@@ -72,6 +87,16 @@ export class PluginSettingsTab extends PluginSettingsTabBase<PluginSettings> {
               propertyName: 'shouldShowRibbonIcon',
               valueComponent: toggle
             });
+          });
+        }
+      }),
+      this.settingEx({
+        desc: this.insertAttachmentReplacementComponent.getSettingDescription(),
+        name: this.insertAttachmentReplacementComponent.getSettingName(),
+        render: (setting) => {
+          setting.addToggle((toggle) => {
+            // The replacement re-reads the setting on every save, so the toggle needs no `onChanged`.
+            this.bind({ propertyName: 'shouldReplaceInsertAttachment', valueComponent: toggle });
           });
         }
       })

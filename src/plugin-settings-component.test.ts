@@ -93,6 +93,7 @@ describe('PluginSettingsComponent', () => {
       attachmentLinksDelimiter: '\n\n',
       attachmentLinksPrefix: '',
       attachmentLinksSuffix: '',
+      shouldReplaceInsertAttachment: false,
       shouldShowRibbonIcon: true
     });
   });
