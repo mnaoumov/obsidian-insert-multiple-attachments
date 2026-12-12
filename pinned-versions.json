@@ -22,6 +22,13 @@
       "section": "devDependencies",
       "why": "obsidian peers on this exact version. Anything else makes npm install fail on an unresolvable peer, and a second copy in the tree breaks editor extensions at runtime."
     },
+    "@mnaoumov/obsidian-lib": {
+      "section": "overrides",
+      "why": "Points the peer @mnaoumov/obsidian-dev-toolkit declares at the root obsidian-lib 14, which carries CoreCommandReplacementComponent, the base of the Replace the built-in Insert attachment setting. obsidian-dev-toolkit 15.4.0 peer-requires obsidian-lib up to ^13.0.0, so npm refuses the tree without it. The toolkit uses no API that 14.0.0 removed (the broken-link-candidates and misplaced-attachment modules), and this plugin uses neither module.",
+      "check": "node -e \"const fs=require('node:fs');process.stdout.write(JSON.parse(fs.readFileSync('node_modules/@mnaoumov/obsidian-dev-toolkit/package.json','utf8')).peerDependencies['@mnaoumov/obsidian-lib'])\"",
+      "expect": "^6.0.0 || ^7.0.0 || ^8.0.0 || ^9.0.0 || ^10.0.0 || ^11.0.0 || ^12.0.0 || ^13.0.0",
+      "manualCheck": "Remove the override when obsidian-dev-toolkit peer-accepts ^14.0.0."
+    },
     "@microsoft/eslint-plugin-sdl": {
       "section": "overrides",
       "why": "Clears minimatch GHSA-g3hv-75wg-m249 (denial of service via brace-pattern amplification, >=7.0.0 <11.0.1). obsidian-dev-toolkit brings eslint-plugin-obsidianmd, which nests @microsoft/eslint-plugin-sdl 1.1.0 (its latest), and that release pins eslint-plugin-n at the exact 17.10.3, which depends on minimatch 9. The scoped override moves only that copy to eslint-plugin-n 17.24.0, the same major, which depends on no minimatch at all. Mirrors the same override in obsidian-more-events and obsidian-alias-quick-switcher. NEVER take the `npm audit fix --force` remedy: it downgrades the toolkit packages.",
