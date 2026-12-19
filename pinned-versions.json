@@ -71,13 +71,6 @@
       "expect": "^0.16.0",
       "manualCheck": "The check reads the range micromark-extension-math declares, which is what makes the override necessary. When it admits 0.18.2 or later, delete the override and this entry together, then confirm with `npm audit` and `npm run lint:md`."
     },
-    "obsidian-integration-testing": {
-      "section": "devDependencies",
-      "why": "Held on 18.4 (tilde) so the sweep does not float it to 19.0.0, which npm cannot resolve: @mnaoumov/obsidian-lib 13.2.0 peers on obsidian-integration-testing ^18.1.0 only.",
-      "check": "node -e \"const fs=require('node:fs');console.log(JSON.parse(fs.readFileSync('node_modules/@mnaoumov/obsidian-lib/package.json','utf8')).peerDependencies['obsidian-integration-testing'])\"",
-      "expect": "^18.1.0",
-      "manualCheck": "Go back to a caret range, and float to ^19, once an obsidian-lib release admits ^19.0.0. Re-run the sweep and the integration suites."
-    },
     "typescript": {
       "section": "overrides",
       "why": "TypeScript 7 (tsgo) breaks this toolchain: @typescript-eslint's parser crashes on the native API, so type-aware ESLint cannot run on 7. @typescript-eslint peer-requires the range below, so 6.x is the last usable major. Hold until @mnaoumov/typescript-dev-toolkit migrates.",
