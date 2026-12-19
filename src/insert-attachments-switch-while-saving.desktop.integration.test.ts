@@ -61,7 +61,7 @@ async function runSwitchWhileSavingScenario(): Promise<SwitchWhileSavingResult> 
       // Under the transport's ~30s per-closure cap: each wait is on sub-second work.
       const WAIT_TIMEOUT_IN_MILLISECONDS = 6000;
 
-      const stamp = `${Date.now().toString()}-${Math.floor(performance.now()).toString()}`;
+      const stamp = `${String(Date.now())}-${String(Math.floor(performance.now()))}`;
       const noteFolder = `ima-switch-note-${stamp}`;
       const otherNoteFolder = `ima-switch-other-${stamp}`;
       const fileNames = [`ima-switch-first-${stamp}.png`, `ima-switch-second-${stamp}.png`];

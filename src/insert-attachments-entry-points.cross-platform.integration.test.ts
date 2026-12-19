@@ -108,7 +108,7 @@ async function runCommandSwitchesScenario(): Promise<CommandSwitchesResult> {
       pluginId
     }): Promise<CommandSwitchesResult> {
       const WAIT_TIMEOUT_IN_MILLISECONDS = 6000;
-      const notePath = `ima-switches-${Date.now().toString()}.md`;
+      const notePath = `ima-switches-${String(Date.now())}.md`;
       const note = await app.vault.create(notePath, '');
       const plugin: unknown = app.plugins.getPlugin(pluginId);
       const settingsComponent = (plugin as PluginWithSettingsComponent).pluginSettingsComponent;
@@ -186,7 +186,7 @@ async function runInsertScenario(scenarioMode: 'contextMenu' | 'ribbon'): Promis
        */
       const WAIT_TIMEOUT_IN_MILLISECONDS = 6000;
 
-      const stamp = `${Date.now().toString()}-${Math.floor(performance.now()).toString()}`;
+      const stamp = `${String(Date.now())}-${String(Math.floor(performance.now()))}`;
       const notePath = `ima-${mode}-${stamp}.md`;
       const fileNameA = `ima-a-${stamp}.png`;
       const fileNameB = `ima-b-${stamp}.png`;

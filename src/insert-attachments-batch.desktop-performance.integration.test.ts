@@ -127,7 +127,7 @@ describe('Inserting a batch of attachments', () => {
           });
         }
 
-        const stamp = Date.now().toString();
+        const stamp = String(Date.now());
         const empty: BatchResult = {
           batchMs: -1,
           editorChangeCount: -1,
