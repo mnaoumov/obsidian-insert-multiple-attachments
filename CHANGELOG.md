@@ -1,5 +1,19 @@
 # CHANGELOG
 
+## 1.8.0
+
+This release has 1 new feature and 3 documentation changes. 9 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **settings:** replace the built-in Insert attachment, off by default
+
+### Documentation
+
+- rewrite the plugin description
+- **readme:** move to the four-audience shape with the insert-many film as hero
+- build the documentation site from the demo vault
+
 ## 1.7.0
 
 This release has 1 new feature. 2 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.

@@ -1,7 +1,7 @@
 {
   "id": "insert-multiple-attachments",
   "name": "Insert Multiple Attachments",
-  "version": "1.7.0",
+  "version": "1.8.0",
   "description": "Inserts many attachments at once: one multi-select picker, and every chosen file is saved and embedded at the cursor.",
   "author": "mnaoumov",
   "authorUrl": "https://github.com/mnaoumov/",
