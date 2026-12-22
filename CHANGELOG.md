@@ -192,7 +192,7 @@ This release has 1 new feature. 1 maintenance commit (tests, build, CI, refactor
 
 ### New
 
-- \[FR\] `Insert Multiple Attachments` from Ribbon (#8)
+- \[FR\] `Insert Multiple Attachments` from Ribbon ([#8](https://github.com/mnaoumov/obsidian-insert-multiple-attachments/issues/8))
 
 ## 1.3.16
 
