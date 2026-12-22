@@ -88,6 +88,13 @@ const DEMO_VAULT_TIMEOUT_IN_MILLISECONDS = 600_000;
 const PERFORMANCE_GLOBAL_SETUP_FILE = './scripts/vitest-global-setup-performance.ts';
 const PLUGIN_GLOBAL_SETUP_MODULE = 'obsidian-integration-testing/vitest-global-setup-plugin';
 
+/**
+ * The capture projects' twin of {@link PLUGIN_GLOBAL_SETUP_MODULE}, which seeds the plugin's `data.json` so the
+ * core-command replacement offer is already answered when the plugin loads. Swapped in by
+ * {@link toCaptureGlobalSetup}, keeping the stale-build check.
+ */
+const CAPTURE_GLOBAL_SETUP_FILE = './scripts/capture-global-setup.ts';
+
 export const config = defineObsidianPluginVitestConfig({
   customProjects(context: ObsidianPluginVitestConfigContext): TestProjectConfiguration[] {
     // The toolkit's stale-build check stays; only the vault setup is swapped.
@@ -99,6 +106,7 @@ export const config = defineObsidianPluginVitestConfig({
       {
         test: {
           ...context.desktop,
+          globalSetup: toCaptureGlobalSetup(context.desktop.globalSetup),
           include: [DESKTOP_CAPTURE_TEST_FILES],
           name: 'capture-screenshots:desktop'
         }
@@ -106,6 +114,7 @@ export const config = defineObsidianPluginVitestConfig({
       {
         test: {
           ...context.desktop,
+          globalSetup: toCaptureGlobalSetup(context.desktop.globalSetup),
           hookTimeout: CAPTURE_TIMEOUT_IN_MILLISECONDS,
           include: [FILMS_CAPTURE_DESKTOP_TEST_FILES],
           name: 'capture-films:desktop',
@@ -123,6 +132,7 @@ export const config = defineObsidianPluginVitestConfig({
               type: 'obsidian-android-appium'
             }
           },
+          globalSetup: toCaptureGlobalSetup(context.android.globalSetup),
           include: [ANDROID_CAPTURE_TEST_FILES],
           name: 'capture-screenshots:android'
         }
@@ -145,4 +155,19 @@ function toArray(value: readonly string[] | string | undefined): readonly string
     return [];
   }
   return typeof value === 'string' ? [value] : value;
+}
+
+/**
+ * The project's global setup with the vault-creating entry swapped for {@link CAPTURE_GLOBAL_SETUP_FILE}.
+ *
+ * @param globalSetup - The project's current global setup.
+ * @returns The capture project's global setup.
+ */
+function toCaptureGlobalSetup(globalSetup: readonly string[] | string | undefined): string[] {
+  const setupFiles = toArray(globalSetup);
+  // Thrown rather than skipped: a renamed default would otherwise leave the offer over every frame again.
+  if (!setupFiles.includes(PLUGIN_GLOBAL_SETUP_MODULE)) {
+    throw new Error(`The capture projects expect ${PLUGIN_GLOBAL_SETUP_MODULE} in globalSetup, got: ${setupFiles.join(', ')}`);
+  }
+  return setupFiles.map((setupFile) => setupFile === PLUGIN_GLOBAL_SETUP_MODULE ? CAPTURE_GLOBAL_SETUP_FILE : setupFile);
 }
