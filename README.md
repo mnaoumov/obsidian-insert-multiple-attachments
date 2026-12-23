@@ -32,7 +32,7 @@ The documentation is an interactive demo vault, with buttons that run each comma
 
 ### Insert many attachments at once
 
-The command opens a multi-select picker, saves every chosen file as an attachment, exactly where Obsidian's single-file command would put it, and embeds each at the cursor in one run. `Insert Multiple Attachments: Insert multiple images` does the same with a picker that offers images only.
+The command opens a multi-select picker, saves every chosen file as an attachment, exactly where Obsidian's single-file command would put it, and embeds each at the cursor in one run. `Insert Multiple Attachments: Insert multiple images` does the same with a picker that offers images only; on Android 17 that is the system photo picker.
 
 <!-- markdownlint-disable MD033 -->
 
