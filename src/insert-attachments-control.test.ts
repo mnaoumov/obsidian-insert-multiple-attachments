@@ -13,6 +13,7 @@ import {
 import { EditorView } from '@codemirror/view';
 import { noopAsync } from '@mnaoumov/typescript-lib/function';
 import { castTo } from '@mnaoumov/typescript-lib/object-utils';
+import { ensureNonNullable } from '@mnaoumov/typescript-lib/type-guards';
 import {
   afterEach,
   beforeEach,
@@ -371,6 +372,40 @@ describe('InsertAttachmentsControl', () => {
       const readOrder = vi.mocked(file.arrayBuffer).mock.invocationCallOrder[0] ?? Infinity;
       expect(readOrder).toBeLessThan(firstSaveOrder);
     }
+  });
+
+  it('should insert the readable files and name the ones that cannot be read', async (): Promise<void> => {
+    const consoleError = vi.spyOn(console, 'error').mockReturnValue(undefined);
+    const app = createMockApp({ generateLink: '![[a.png]]' });
+    createControl({ app });
+    pickFiles(['gone.png', 'photo.png']);
+    const [goneFile] = castTo<Iterable<MockFile>>(mockFileEl.files);
+    vi.mocked(ensureNonNullable(goneFile).arrayBuffer).mockRejectedValue(new Error('not found'));
+
+    await mockFileEl.triggerChange();
+
+    expect(app.saveAttachment).toHaveBeenCalledTimes(1);
+    expect(app.saveAttachment).toHaveBeenCalledWith('photo', 'png', expect.any(ArrayBuffer));
+    expect(getDoc()).toBe('hello![[a.png]] world');
+    expect(showNotice).toHaveBeenCalledWith(expect.stringContaining('Could not read 1 of 2 picked files, so they were not inserted: gone.png.'), expect.objectContaining({ shouldAutoHide: false }));
+    expect(consoleError).toHaveBeenCalled();
+  });
+
+  it('should leave the note alone when none of the picked files can be read', async (): Promise<void> => {
+    vi.spyOn(console, 'error').mockReturnValue(undefined);
+    const app = createMockApp();
+    createControl({ app, pluginSettingsComponent: createMockComponent({ attachmentLinksPrefix: 'START' }) });
+    pickFiles(['gone.png']);
+    const [goneFile] = castTo<Iterable<MockFile>>(mockFileEl.files);
+    vi.mocked(ensureNonNullable(goneFile).arrayBuffer).mockRejectedValue(new Error('not found'));
+
+    await mockFileEl.triggerChange();
+
+    expect(app.saveAttachment).not.toHaveBeenCalled();
+    expect(getDoc()).toBe(NOTE_CONTENT);
+    expect(getPendingInsertionCount()).toBe(0);
+    expect(mockFileEl.detach).toHaveBeenCalled();
+    expect(showNotice).toHaveBeenCalledWith(expect.stringContaining('gone.png'), expect.anything());
   });
 
   it('should save the picked files one after another, in the order they were picked', async (): Promise<void> => {

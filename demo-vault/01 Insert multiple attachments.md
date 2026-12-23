@@ -44,6 +44,8 @@ The Command Palette is one of three, and the other two can be turned off if you 
 
 `Insert Multiple Attachments: Insert multiple images` runs the same flow with a picker that accepts **images only**, so other files are not offered at all. It is a Command Palette command, so it can also take a hotkey or a mobile toolbar button of its own.
 
+On Android 17 this command opens the system **photo picker**: tap every photo you want, then **Done**. Other Android versions may open the file picker instead.
+
 ```code-button
 ---
 caption: Put the cursor in the playground and run the images-only command
@@ -67,6 +69,7 @@ The phone's own file picker opens next. Select several files there (on most pick
 
 - Every chosen file is saved as an attachment, exactly as Obsidian's single-file command would do - just for **all** of them in one go.
 - Each attachment is inserted as an **embed** (a `!`-prefixed link), so images render inline and other files show as embedded file links.
+- A file that cannot be **read**, such as a photo that was deleted meanwhile or is stored only in the cloud, is skipped. The other files are still inserted, and a notice names the skipped ones.
 - The individual embeds are joined together using the prefix, delimiter, and suffix from the plugin settings - see [02 Link formatting](<./02 Link formatting.md>) and [03 Settings](<./03 Settings.md>).
 
 Images are the most visual demo, but any file type works. The plugin honours your vault's **attachment folder** setting for where the copied files land.

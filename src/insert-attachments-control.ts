@@ -8,6 +8,7 @@ import type {
 } from 'obsidian';
 
 import { EditorSelection as CodeMirrorEditorSelection } from '@codemirror/state';
+import { PluginNoticeMode } from '@mnaoumov/obsidian-lib/components/plugin-notice-component';
 import { convertAsyncToSync } from '@mnaoumov/typescript-lib/async';
 import { castTo } from '@mnaoumov/typescript-lib/object-utils';
 import {
@@ -32,6 +33,11 @@ interface InsertAttachmentsControlConstructorParams {
   readonly editor: Editor;
   readonly pluginNoticeComponent: PluginNoticeComponent;
   readonly pluginSettingsComponent: PluginSettingsComponent;
+}
+
+interface PickedFile {
+  readonly data: ArrayBuffer;
+  readonly filename: string;
 }
 
 export class InsertAttachmentsControl {
@@ -121,10 +127,11 @@ export class InsertAttachmentsControl {
        * Reading a picked file does not depend on any save, so every file is read at once, before the first save,
        * rather than each read waiting behind the previous file's save.
        */
-      const pickedFiles = await Promise.all(Array.from(this.fileEl.files, async (file) => ({
-        data: await file.arrayBuffer(),
-        filename: basename(file.name)
-      })));
+      const pickedFiles = await this.readPickedFiles([...this.fileEl.files]);
+      if (pickedFiles.length === 0) {
+        return;
+      }
+
       /*
        * The saves stay one after another: each one picks a free path from the files the vault already has, so two
        * saves running at once could pick the same path and the later write would overwrite the earlier file.
@@ -201,6 +208,36 @@ export class InsertAttachmentsControl {
     if (isUserIdle) {
       this.editor.focus();
     }
+  }
+
+  /*
+   * A picked file can be unreadable: a phone's photo picker also offers photos that were deleted meanwhile or are
+   * stored only in the cloud. Such a file is left out and named to the user, and the other files are still inserted.
+   */
+  private async readPickedFiles(files: readonly File[]): Promise<PickedFile[]> {
+    const pickedFiles: PickedFile[] = [];
+    const unreadableFilenames: string[] = [];
+    const results = await Promise.allSettled(files.map((file) => file.arrayBuffer()));
+    for (const [index, file] of files.entries()) {
+      const filename = basename(file.name);
+      const result = results[index];
+      if (result?.status === 'fulfilled') {
+        pickedFiles.push({ data: result.value, filename });
+      } else {
+        unreadableFilenames.push(filename);
+        console.error(`Could not read the picked file: ${filename}`, result?.reason);
+      }
+    }
+
+    if (unreadableFilenames.length > 0) {
+      this.pluginNoticeComponent.showNotice(
+        `Could not read ${String(unreadableFilenames.length)} of ${String(files.length)} picked files, so they were not inserted: ${unreadableFilenames.join(', ')}. They may have been deleted, or be stored only in the cloud.`,
+        // Files are missing from the note, so the notice stays until it is read, and no later notice replaces it.
+        { mode: PluginNoticeMode.Separate, shouldAutoHide: false }
+      );
+    }
+
+    return pickedFiles;
   }
 
   private removeHandlers(): void {
