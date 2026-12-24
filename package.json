@@ -61,8 +61,8 @@
     "@codemirror/state": "6.7.6",
     "@codemirror/view": "6.43.13",
     "@commitlint/cli": "^21.3.0",
-    "@mnaoumov/obsidian-dev-toolkit": "^16.5.0",
-    "@mnaoumov/typescript-dev-toolkit": "^15.6.0",
+    "@mnaoumov/obsidian-dev-toolkit": "^19.1.0",
+    "@mnaoumov/typescript-dev-toolkit": "^15.8.0",
     "@mnaoumov/typescript-test-toolkit": "^1.2.0",
     "@obsidian-typings/obsidian-public-latest": "^6.66.0",
     "@resvg/resvg-js": "^2.6.2",
@@ -87,7 +87,7 @@
     "vitest": "^5.1.2"
   },
   "dependencies": {
-    "@mnaoumov/obsidian-lib": "^14.1.0",
+    "@mnaoumov/obsidian-lib": "^15.0.0",
     "@mnaoumov/typescript-lib": "^4.2.0"
   },
   "allowScripts": {

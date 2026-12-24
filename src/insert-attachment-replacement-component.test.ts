@@ -1,4 +1,8 @@
-import type { PluginNoticeComponent } from '@mnaoumov/obsidian-lib/components/plugin-notice-component';
+import type {
+  PluginNoticeComponent,
+  PluginNoticeComponentShowNoticeOptions
+} from '@mnaoumov/obsidian-lib/components/plugin-notice-component';
+import type { NoticeButton } from '@mnaoumov/obsidian-lib/notice-buttons';
 import type { AsyncEventRef } from '@mnaoumov/typescript-lib/async-events';
 import type {
   App,
@@ -115,9 +119,8 @@ describe('InsertAttachmentReplacementComponent', () => {
     await waitForAllAsyncOperations();
 
     expect(showNotice).toHaveBeenCalledOnce();
-    const fragment = castTo<DocumentFragment>(showNotice.mock.calls[0]?.[0]);
-    const replaceButton = [...fragment.querySelectorAll('button')].find((button) => button.textContent.startsWith('Replace'));
-    replaceButton?.click();
+    const [replaceButton] = getOfferButtons(showNotice);
+    await replaceButton?.onClick();
     await waitForAllAsyncOperations();
 
     expect(settings.shouldReplaceInsertAttachment).toBe(true);
@@ -131,8 +134,7 @@ describe('InsertAttachmentReplacementComponent', () => {
     component.load();
     await waitForAllAsyncOperations();
 
-    const fragment = castTo<DocumentFragment>(showNotice.mock.calls[0]?.[0]);
-    const buttonTexts = [...fragment.querySelectorAll('button')].map((button) => button.textContent);
+    const buttonTexts = getOfferButtons(showNotice).map((button) => button.text);
     expect(buttonTexts).toHaveLength(2);
     expect(buttonTexts[0]).toMatch(/^Replace/);
     expect(buttonTexts[1]).toMatch(/^Keep both/);
@@ -211,4 +213,8 @@ function createFixture(): Fixture {
     settings,
     showNotice
   };
+}
+
+function getOfferButtons(showNotice: Fixture['showNotice']): readonly NoticeButton[] {
+  return castTo<PluginNoticeComponentShowNoticeOptions | undefined>(showNotice.mock.calls[0]?.[1])?.buttons ?? [];
 }
