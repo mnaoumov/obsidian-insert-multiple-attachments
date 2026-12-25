@@ -6,7 +6,6 @@ import type {
   PluginManifest
 } from 'obsidian';
 
-import { OpenBugReportCommandHandler } from '@mnaoumov/obsidian-lib/command-handlers/open-bug-report-command-handler';
 import { OpenDemoVaultCommandHandler } from '@mnaoumov/obsidian-lib/command-handlers/open-demo-vault-command-handler';
 import { PluginSettingsTabComponent } from '@mnaoumov/obsidian-lib/components/plugin-settings-tab-component';
 import { PluginDataHandler } from '@mnaoumov/obsidian-lib/data-handler';
@@ -133,6 +132,10 @@ interface PluginInternals {
 
 let app: AppOriginal;
 let pluginNoticeComponent: PluginNoticeComponent;
+
+interface GitHubRepoHost {
+  readonly getGitHubRepo: () => string;
+}
 
 function instanceOf(mock: ReturnType<typeof vi.fn>): unknown {
   return mock.mock.results[0]?.value;
@@ -263,6 +266,10 @@ describe('Plugin', () => {
       expect(MockPluginRibbonIconRegistrar).toHaveBeenCalledWith(plugin);
     });
 
+    it('should name its GitHub repository, so the base registers the community commands', () => {
+      expect(castTo<GitHubRepoHost>(Plugin.prototype).getGitHubRepo()).toBe('mnaoumov/obsidian-insert-multiple-attachments');
+    });
+
     it('should register the invoke, insert images, report bug and open demo vault command handlers on the base command-handler component', () => {
       const plugin = new Plugin(app, manifest);
       const commandHandlers = seedAndRun(plugin);
@@ -270,7 +277,6 @@ describe('Plugin', () => {
       expect(commandHandlers).toStrictEqual([
         instanceOf(MockInvokeCommandHandler),
         instanceOf(MockInsertImagesCommandHandler),
-        expect.any(OpenBugReportCommandHandler),
         instanceOf(MockOpenDemoVaultCommandHandler)
       ]);
     });
