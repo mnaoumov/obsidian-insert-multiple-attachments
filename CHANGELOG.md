@@ -1,5 +1,25 @@
 # CHANGELOG
 
+## 1.9.0
+
+This release has 1 new feature, 3 fixes and 3 documentation changes. 5 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
+
+### New
+
+- **commands:** add `Request a feature` and `Start a discussion`
+
+### Fixed
+
+- **notices:** wrap a long button label instead of cutting it off
+- insert the readable files when some picked files cannot be read
+- **notices:** keep plugin notices until read, close update notice on any button
+
+### Documentation
+
+- **changelog:** link issue references
+- **agents:** note the docs-site vault-only check and the manual Pages dispatch
+- keep the demo-vault welcome out of the docs site
+
 ## 1.8.0
 
 This release has 1 new feature and 3 documentation changes. 9 maintenance commits (tests, build, CI, refactoring, dependencies) are not listed.
