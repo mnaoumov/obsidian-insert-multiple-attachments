@@ -88,7 +88,7 @@
     "obsidian-integration-testing": "^19.0.0",
     "obsidian-test-mocks": "^9.0.0",
     "satori": "^0.67.1",
-    "satteri": "^0.11.7",
+    "satteri": "~0.11.7",
     "sharp": "^0.35.6",
     "vitest": "^5.1.2"
   },
