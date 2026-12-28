@@ -151,7 +151,7 @@ function seedAndRun(plugin: Plugin): CommandHandler[] {
   internals.commandHandlerComponent = strictProxy<CommandHandlerComponent>({ registerCommandHandlers });
   internals.pluginNoticeComponent = pluginNoticeComponent;
   internals.onloadImpl();
-  // The handlers are built lazily by a factory, so build them here.
+  // The handlers are built on demand by a factory, so build them here.
   const commandHandlerFactory = registerCommandHandlers.mock.calls[0]?.[0];
   if (!commandHandlerFactory) {
     throw new Error('The plugin did not register its own command handlers.');
