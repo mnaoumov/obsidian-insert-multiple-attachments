@@ -1,7 +1,11 @@
 import type { ObsidianPluginVitestConfigContext } from '@mnaoumov/obsidian-dev-toolkit/test-runners/vitest-config';
 import type { TestProjectConfiguration } from 'vitest/config';
 
-import { defineObsidianPluginVitestConfig } from '@mnaoumov/obsidian-dev-toolkit/test-runners/vitest-config';
+import {
+  defineObsidianPluginVitestConfig,
+  withPluginData
+} from '@mnaoumov/obsidian-dev-toolkit/test-runners/vitest-config';
+import { createAnsweredCoreCommandReplacementData } from '@mnaoumov/obsidian-lib/core-command-replacement-answers';
 
 /**
  * The screenshot-capture suites that write
@@ -89,11 +93,11 @@ const PERFORMANCE_GLOBAL_SETUP_FILE = './scripts/vitest-global-setup-performance
 const PLUGIN_GLOBAL_SETUP_MODULE = 'obsidian-integration-testing/vitest-global-setup-plugin';
 
 /**
- * The capture projects' twin of {@link PLUGIN_GLOBAL_SETUP_MODULE}, which seeds the plugin's `data.json` so the
- * core-command replacement offer is already answered when the plugin loads. Swapped in by
- * {@link toCaptureGlobalSetup}, keeping the stale-build check.
+ * The `data.json` of every capture project. `@mnaoumov/obsidian-lib` offers once at load to replace the built-in
+ * command, as a notice with three buttons, and a fresh vault has never answered it. Without this seed the notice
+ * sits over the top of every frame.
  */
-const CAPTURE_GLOBAL_SETUP_FILE = './scripts/capture-global-setup.ts';
+const CAPTURE_PLUGIN_DATA = createAnsweredCoreCommandReplacementData(['insert-attachment']);
 
 export const config = defineObsidianPluginVitestConfig({
   customProjects(context: ObsidianPluginVitestConfigContext): TestProjectConfiguration[] {
@@ -104,25 +108,23 @@ export const config = defineObsidianPluginVitestConfig({
     ];
     return [
       {
-        test: {
+        test: withPluginData({
           ...context.desktop,
-          globalSetup: toCaptureGlobalSetup(context.desktop.globalSetup),
           include: [DESKTOP_CAPTURE_TEST_FILES],
           name: 'capture-screenshots:desktop'
-        }
+        }, CAPTURE_PLUGIN_DATA)
       },
       {
-        test: {
+        test: withPluginData({
           ...context.desktop,
-          globalSetup: toCaptureGlobalSetup(context.desktop.globalSetup),
           hookTimeout: CAPTURE_TIMEOUT_IN_MILLISECONDS,
           include: [FILMS_CAPTURE_DESKTOP_TEST_FILES],
           name: 'capture-films:desktop',
           testTimeout: CAPTURE_TIMEOUT_IN_MILLISECONDS
-        }
+        }, CAPTURE_PLUGIN_DATA)
       },
       {
-        test: {
+        test: withPluginData({
           ...context.android,
           environmentOptions: {
             obsidianTransport: {
@@ -132,10 +134,9 @@ export const config = defineObsidianPluginVitestConfig({
               type: 'obsidian-android-appium'
             }
           },
-          globalSetup: toCaptureGlobalSetup(context.android.globalSetup),
           include: [ANDROID_CAPTURE_TEST_FILES],
           name: 'capture-screenshots:android'
-        }
+        }, CAPTURE_PLUGIN_DATA)
       },
       {
         test: {
@@ -155,19 +156,4 @@ function toArray(value: readonly string[] | string | undefined): readonly string
     return [];
   }
   return typeof value === 'string' ? [value] : value;
-}
-
-/**
- * The project's global setup with the vault-creating entry swapped for {@link CAPTURE_GLOBAL_SETUP_FILE}.
- *
- * @param globalSetup - The project's current global setup.
- * @returns The capture project's global setup.
- */
-function toCaptureGlobalSetup(globalSetup: readonly string[] | string | undefined): string[] {
-  const setupFiles = toArray(globalSetup);
-  // Thrown rather than skipped: a renamed default would otherwise leave the offer over every frame again.
-  if (!setupFiles.includes(PLUGIN_GLOBAL_SETUP_MODULE)) {
-    throw new Error(`The capture projects expect ${PLUGIN_GLOBAL_SETUP_MODULE} in globalSetup, got: ${setupFiles.join(', ')}`);
-  }
-  return setupFiles.map((setupFile) => setupFile === PLUGIN_GLOBAL_SETUP_MODULE ? CAPTURE_GLOBAL_SETUP_FILE : setupFile);
 }
