@@ -37,7 +37,7 @@ Each field maps to a setting key documented in [03 Settings](<./03 Settings.md>)
 
 Whitespace-only values are awkward to type into a settings field and easy to get wrong, so each of these sets all three fields at once. Press one, then re-run the insert in the playground:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Side by side (delimiter is a single space)
 ---
@@ -46,7 +46,7 @@ await require('/demoSetup.ts').changeSettings(app, { attachmentLinksDelimiter: '
 
 Manual equivalent: set **Attachment links delimiter** to a single space (shown as `␣`), and clear the prefix and suffix.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: A bullet list
 ---
@@ -55,7 +55,7 @@ await require('/demoSetup.ts').changeSettings(app, { attachmentLinksDelimiter: '
 
 Manual equivalent: set the prefix to `-` followed by a space, and the delimiter to a newline then `-` and a space.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Back to the defaults (one embed per paragraph)
 ---
@@ -66,14 +66,14 @@ Manual equivalent: clear the prefix and suffix and set the delimiter to a blank 
 
 Then insert again and compare:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Insert in the playground
 ---
 await require('/demoSetup.ts').insertInPlayground(app);
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Reset the playground
 ---

@@ -6,14 +6,14 @@ Obsidian's built-in `Insert attachment` command opens a file picker that only ac
 
 The first button does steps 1 and 2: it opens [Playground](<./Playground.md>), puts the cursor on its blank line, and runs the command. The file picker that opens next is a native OS dialog, so choosing the files (steps 3 and 4) is still yours to do:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put the cursor in the playground and run the insert command
 ---
 await require('/demoSetup.ts').insertInPlayground(app);
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Reset the playground
 ---
@@ -46,7 +46,7 @@ The Command Palette is one of three, and the other two can be turned off if you 
 
 On Android 17 this command opens the system **photo picker**: tap every photo you want, then **Done**. Other Android versions may open the file picker instead.
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put the cursor in the playground and run the images-only command
 ---

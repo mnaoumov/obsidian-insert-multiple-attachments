@@ -8,14 +8,14 @@ Use this note to try the plugin. Put your cursor on the empty line below, run `I
 
 The button does the first two steps - it opens this note, puts the cursor on the blank line above, and runs the command. The file picker that opens next is a native OS dialog, so choosing the files is still yours to do:
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Put the cursor in place and run the insert command
 ---
 await require('/demoSetup.ts').insertInPlayground(app);
 ```
 
-```code-button
+```codescript-toolkit-button
 ---
 caption: Reset this note
 ---
